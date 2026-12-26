@@ -3,22 +3,32 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+def tmdbApiKey = System.getenv("TMDB_API_KEY") ?: ""
+
 android {
     namespace 'com.onlinecinema.app'
     compileSdk 34
 
-    defaultConfig {compileOptions {
-    sourceCompatibility JavaVersion.VERSION_17
-    targetCompatibility JavaVersion.VERSION_17
-}
+    buildFeatures {
+        buildConfig true
+    }
 
-kotlinOptions {
-    jvmTarget = '17'
-}
+    defaultConfig {
         applicationId 'com.onlinecinema.app'
         minSdk 26
         targetSdk 34
         versionCode 1
         versionName '1.0'
+
+        buildConfigField "String", "TMDB_API_KEY", "\"${tmdbApiKey}\""
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
     }
 }
